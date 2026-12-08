@@ -1,6 +1,6 @@
-Estrutura de pastas
+ Estrutura de pastas
 
-text
+```text
 quiz-pokemon/
 ├── index.html
 ├── style.css
@@ -21,3 +21,4 @@ quiz-pokemon/
         ├── vulpix-alola.png
         ├── beldum.png
         └── salamence.png
+```
