@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz Pokémon: teste seus conhecimentos e descubra seu título de treinador.">
+  <meta name="theme-color" content="#e53935">
+  <title>Quiz Pokémon | Quem é esse Pokémon?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar" aria-label="Identidade do jogo">
+      <a class="brand" href="index.html" aria-label="Quiz Pokémon - início">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>QUIZ <strong>POKÉMON</strong></span>
+      </a>
+      <span class="edition">DESAFIOS DO TREINADOR</span>
+    </header>
+
+    <section id="start-screen" class="screen start-screen" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="eyebrow">VOCÊ CONSEGUE IDENTIFICAR TODOS?</p>
+        <h1 id="main-title">Quem é esse<br><span>Pokémon?</span></h1>
+        <p class="intro">Leia as pistas, escolha a resposta certa e descubra qual é o seu nível de treinador Pokémon.</p>
+        <button id="start-button" class="button button-play" type="button">
+          <span aria-hidden="true">▶</span> JOGAR
+        </button>
+        <p class="microcopy">10 perguntas <span aria-hidden="true">•</span> 5 alternativas <span aria-hidden="true">•</span> 1 Mestre</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="pokeball-art"><span></span></div>
+        <span class="spark spark-one">✦</span>
+        <span class="spark spark-two">✧</span>
+        <span class="spark spark-three">✦</span>
+        <span class="art-label">POKÉMON<br>TRAINER</span>
+      </div>
+    </section>
+
+    <section id="quiz-screen" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+      <div class="quiz-heading">
+        <div>
+          <p class="eyebrow">Pokémon Center</p>
+          <h2 id="question-title">Quem é esse Pokémon?</h2>
+        </div>
+        <div class="score-pill" aria-live="polite">
+          <span><strong id="score">0</strong> acertos</span>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-label">
+          <span id="question-counter">PERGUNTA 1 DE 10</span>
+          <span id="progress-percent">10%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-layout">
+        <article class="clue-card">
+          <div class="card-topline"><span class="pokeball-mini" aria-hidden="true"></span> Pokédex</div>
+          <p class="clue-intro">Analise as características abaixo:</p>
+          <ul id="clue-list" class="clue-list"></ul>
+          <p class="hint-text">Escolha apenas uma alternativa. Depois não tem como usar revive.</p>
+        </article>
+
+        <article class="answer-card">
+          <div class="answer-card-heading">
+            <span>QUAL É O POKÉMON?</span>
+            <span class="five-options">5 ESCOLHAS</span>
+          </div>
+          <div id="options" class="options-grid" aria-label="Alternativas"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <div id="reveal" class="reveal" hidden>
+            <img id="pokemon-image" src="" alt="" width="180" height="180">
+            <div>
+              <p class="reveal-label">RESPOSTA CORRETA</p>
+              <h3 id="pokemon-name"></h3>
+              <p id="pokemon-fact" class="pokemon-fact"></p>
+            </div>
+          </div>
+          <button id="next-button" class="button button-next" type="button" hidden>PRÓXIMA PERGUNTA <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+      <div class="result-emblem" aria-hidden="true"><span>★</span></div>
+      <p class="eyebrow">JORNADA CONCLUÍDA</p>
+      <h2 id="result-title">Seu resultado</h2>
+      <p class="result-score"><strong id="final-score">0</strong><span>/ 10 acertos</span></p>
+      <p class="result-title-label">SEU TÍTULO</p>
+      <h3 id="trainer-title"></h3>
+      <p id="result-message" class="result-message"></p>
+      <button id="restart-button" class="button button-play" type="button">JOGAR NOVAMENTE <span aria-hidden="true">↻</span></button>
+    </section>
+
+    <footer class="footer">
+      <span>FEITO PARA TREINADORES POKÉMON</span>
+      <span>© QUIZ DE POKÉMON</span>
+    </footer>
+  </main>
+  <audio id="background-audio" src="assets/audio/abertura-pokemon.mp3.mp3" loop preload="none"></audio>
+  <audio id="question-audio" src="assets/audio/quem-e-esse-pokemon.mp3.mp3" preload="none"></audio>
+</body>
+</html>
